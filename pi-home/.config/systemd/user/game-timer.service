@@ -1,0 +1,12 @@
+[Unit]
+Description=Spiel-Timer: game time with voice announcements (UCA222 out) and light animations for the beer pong tournament (web socket :8082)
+After=pipewire.service pipewire-pulse.service
+Wants=pipewire.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/QLC+/generator/game-timer.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

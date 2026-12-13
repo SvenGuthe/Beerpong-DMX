@@ -1,0 +1,502 @@
+{
+ "Rot": [
+  10,
+  0
+ ],
+ "Orange": [
+  11,
+  1
+ ],
+ "Gelb": [
+  12,
+  2
+ ],
+ "Grün": [
+  13,
+  3
+ ],
+ "Türkis": [
+  14,
+  4
+ ],
+ "Blau": [
+  15,
+  5
+ ],
+ "Lila": [
+  16,
+  6
+ ],
+ "Pink": [
+  17,
+  7
+ ],
+ "Weiß": [
+  18,
+  8
+ ],
+ "Warmweiß": [
+  19,
+  9
+ ],
+ "Ambiente": [
+  20,
+  48
+ ],
+ "Turnierlicht (ruhig)": [
+  39,
+  181
+ ],
+ "Farbwechsel": [
+  21,
+  10
+ ],
+ "Regenbogen": [
+  22,
+  12
+ ],
+ "Plasma": [
+  23,
+  13
+ ],
+ "Welle längs": [
+  24,
+  14
+ ],
+ "Welle zum First": [
+  25,
+  54
+ ],
+ "Streben-Lauf": [
+  26,
+  50
+ ],
+ "Streben-Wechsel": [
+  27,
+  51
+ ],
+ "Streben-Farben": [
+  28,
+  52
+ ],
+ "Looks-Master": [
+  37,
+  null
+ ],
+ "Musik Pulse": [
+  29,
+  91
+ ],
+ "Musik Jagd": [
+  30,
+  92
+ ],
+ "Musik Links/Rechts": [
+  31,
+  93
+ ],
+ "Musik Welle": [
+  32,
+  94
+ ],
+ "Musik Funkeln": [
+  80,
+  450
+ ],
+ "Musik Diagonal": [
+  81,
+  451
+ ],
+ "Musik Atmen": [
+  82,
+  452
+ ],
+ "Musik Gewitter": [
+  83,
+  453
+ ],
+ "Musik-Farben (ruhig)": [
+  33,
+  11
+ ],
+ "Beat-Streben (ruhig)": [
+  34,
+  53
+ ],
+ "Musikpause (automatisch)": [
+  36,
+  96
+ ],
+ "Turnierlicht (Puls)": [
+  38,
+  180
+ ],
+ "Musik Pulse Feuer": [
+  101,
+  223
+ ],
+ "Musik Pulse Eis": [
+  102,
+  273
+ ],
+ "Musik Pulse Neon": [
+  103,
+  323
+ ],
+ "Musik Jagd Feuer": [
+  111,
+  224
+ ],
+ "Musik Jagd Eis": [
+  112,
+  274
+ ],
+ "Musik Jagd Neon": [
+  113,
+  324
+ ],
+ "Musik Links/Rechts Feuer": [
+  121,
+  225
+ ],
+ "Musik Links/Rechts Eis": [
+  122,
+  275
+ ],
+ "Musik Links/Rechts Neon": [
+  123,
+  325
+ ],
+ "Musik Welle Feuer": [
+  131,
+  226
+ ],
+ "Musik Welle Eis": [
+  132,
+  276
+ ],
+ "Musik Welle Neon": [
+  133,
+  326
+ ],
+ "Musik Funkeln Feuer": [
+  141,
+  550
+ ],
+ "Musik Funkeln Eis": [
+  142,
+  650
+ ],
+ "Musik Funkeln Neon": [
+  143,
+  750
+ ],
+ "Musik Diagonal Feuer": [
+  151,
+  551
+ ],
+ "Musik Diagonal Eis": [
+  152,
+  651
+ ],
+ "Musik Diagonal Neon": [
+  153,
+  751
+ ],
+ "Musik Atmen Feuer": [
+  161,
+  552
+ ],
+ "Musik Atmen Eis": [
+  162,
+  652
+ ],
+ "Musik Atmen Neon": [
+  163,
+  752
+ ],
+ "Musik Gewitter Feuer": [
+  171,
+  553
+ ],
+ "Musik Gewitter Eis": [
+  172,
+  653
+ ],
+ "Musik Gewitter Neon": [
+  173,
+  753
+ ],
+ "Musik Pulse ½ Klassik": [
+  200,
+  2005
+ ],
+ "Musik Pulse ½ Feuer": [
+  201,
+  2055
+ ],
+ "Musik Pulse ½ Eis": [
+  202,
+  2105
+ ],
+ "Musik Pulse ½ Neon": [
+  203,
+  2155
+ ],
+ "Musik Jagd ½ Klassik": [
+  210,
+  2006
+ ],
+ "Musik Jagd ½ Feuer": [
+  211,
+  2056
+ ],
+ "Musik Jagd ½ Eis": [
+  212,
+  2106
+ ],
+ "Musik Jagd ½ Neon": [
+  213,
+  2156
+ ],
+ "Musik Links/Rechts ½ Klassik": [
+  220,
+  2007
+ ],
+ "Musik Links/Rechts ½ Feuer": [
+  221,
+  2057
+ ],
+ "Musik Links/Rechts ½ Eis": [
+  222,
+  2107
+ ],
+ "Musik Links/Rechts ½ Neon": [
+  223,
+  2157
+ ],
+ "Musik Welle ½ Klassik": [
+  230,
+  2008
+ ],
+ "Musik Welle ½ Feuer": [
+  231,
+  2058
+ ],
+ "Musik Welle ½ Eis": [
+  232,
+  2108
+ ],
+ "Musik Welle ½ Neon": [
+  233,
+  2158
+ ],
+ "Musik Funkeln ½ Klassik": [
+  240,
+  2014
+ ],
+ "Musik Funkeln ½ Feuer": [
+  241,
+  2064
+ ],
+ "Musik Funkeln ½ Eis": [
+  242,
+  2114
+ ],
+ "Musik Funkeln ½ Neon": [
+  243,
+  2164
+ ],
+ "Musik Diagonal ½ Klassik": [
+  250,
+  2015
+ ],
+ "Musik Diagonal ½ Feuer": [
+  251,
+  2065
+ ],
+ "Musik Diagonal ½ Eis": [
+  252,
+  2115
+ ],
+ "Musik Diagonal ½ Neon": [
+  253,
+  2165
+ ],
+ "Musik Atmen ½ Klassik": [
+  260,
+  2016
+ ],
+ "Musik Atmen ½ Feuer": [
+  261,
+  2066
+ ],
+ "Musik Atmen ½ Eis": [
+  262,
+  2116
+ ],
+ "Musik Atmen ½ Neon": [
+  263,
+  2166
+ ],
+ "Musik Gewitter ½ Klassik": [
+  270,
+  2017
+ ],
+ "Musik Gewitter ½ Feuer": [
+  271,
+  2067
+ ],
+ "Musik Gewitter ½ Eis": [
+  272,
+  2117
+ ],
+ "Musik Gewitter ½ Neon": [
+  273,
+  2167
+ ],
+ "Bass-Pump": [
+  35,
+  null
+ ],
+ "Spider Mitte": [
+  40,
+  55
+ ],
+ "Spider Kreuzfeuer": [
+  41,
+  20
+ ],
+ "Spider Fächer": [
+  42,
+  58
+ ],
+ "Spider Auto (Mikro)": [
+  43,
+  21
+ ],
+ "Strobe": [
+  50,
+  15
+ ],
+ "Drop": [
+  53,
+  95
+ ],
+ "Blackout": [
+  51,
+  4294967295
+ ],
+ "Alles aus": [
+  52,
+  4294967295
+ ],
+ "Auto-Mix": [
+  54,
+  97
+ ],
+ "Auto-Mix Pop": [
+  84,
+  182
+ ],
+ "Auto-Mix Schlager": [
+  85,
+  183
+ ],
+ "Animation ›": [
+  55,
+  190
+ ],
+ "Farben ›": [
+  56,
+  191
+ ],
+ "Nebel (halten)": [
+  57,
+  98
+ ],
+ "Nebel Auto": [
+  58,
+  99
+ ],
+ "SAME CUP!": [
+  90,
+  910
+ ],
+ "SIEG!": [
+  91,
+  940
+ ],
+ "Einlauf 1 Gladiator": [
+  92,
+  1049
+ ],
+ "Einlauf 2 Eiskalt": [
+  93,
+  1099
+ ],
+ "Einlauf 3 Feuer": [
+  94,
+  1149
+ ],
+ "Einlauf 4 Champion": [
+  95,
+  1199
+ ],
+ "Timer Go / Pause": [
+  96,
+  950
+ ],
+ "Timer Reset": [
+  97,
+  951
+ ],
+ "Timer -1 Min": [
+  99,
+  953
+ ],
+ "Timer +1 Min": [
+  98,
+  952
+ ],
+ "3-2-1-GO (nur Licht)": [
+  74,
+  960
+ ],
+ "Hinweis (nur Licht)": [
+  75,
+  961
+ ],
+ "Letzte 10 s (nur Licht)": [
+  76,
+  962
+ ],
+ "Zeit abgelaufen (nur Licht)": [
+  77,
+  963
+ ],
+ "Grand Master": [
+  60,
+  null
+ ],
+ "Spider Dimmer": [
+  61,
+  null
+ ],
+ "Audio Triggers": [
+  70,
+  null
+ ],
+ "Musik-Farben Cue List": [
+  71,
+  11
+ ],
+ "Beat-Streben Cue List": [
+  72,
+  53
+ ],
+ "Tempo": [
+  73,
+  null
+ ]
+}

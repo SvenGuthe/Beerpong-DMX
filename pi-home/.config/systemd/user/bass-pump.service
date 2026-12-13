@@ -1,0 +1,16 @@
+[Unit]
+Description=Bass-Pump: live kick detection from the UCA222 line-in, drives the QLC+ Bass-Pump submaster
+After=pipewire-pulse.service
+Wants=pipewire-pulse.service
+
+[Service]
+# log file ~/QLC+/bass-pump.log (moved to .1 when larger than 1 MB)
+ExecStartPre=/bin/sh -c 'f=%h/QLC+/bass-pump.log; if [ -f "$$f" ] && [ $$(stat -c%%s "$$f") -gt 1000000 ]; then mv "$$f" "$$f.1"; fi'
+ExecStart=/usr/bin/python3 %h/QLC+/generator/bass-pump.py
+StandardOutput=append:%h/QLC+/bass-pump.log
+StandardError=append:%h/QLC+/bass-pump.log
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

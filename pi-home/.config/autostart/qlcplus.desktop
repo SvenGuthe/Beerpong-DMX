@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=QLC+ (Autostart)
+Exec=/home/svenguthe/bin/qlcplus-start.sh
+Icon=qlcplus
+X-GNOME-Autostart-enabled=true

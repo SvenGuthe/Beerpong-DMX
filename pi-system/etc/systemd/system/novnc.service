@@ -1,0 +1,13 @@
+[Unit]
+Description=noVNC web client for the Pi desktop (proxy to the view-only wayvnc on port 5901)
+After=network-online.target wayvnc.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+ExecStart=/usr/bin/websockify --web /opt/novnc 6080 localhost:5901
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Zelt-Licht Live visualizer (static web page reading DMX values from QLC+ on port 9999)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=svenguthe
+ExecStart=/usr/bin/python3 -m http.server 8080 --directory /home/svenguthe/QLC+/visualizer
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

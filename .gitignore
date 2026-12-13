@@ -1,0 +1,17 @@
+# Laufzeitdaten und Logs
+*.log
+*.log.1
+__pycache__/
+pi-home/QLC+/timer/settings.json
+pi-home/QLC+/backup/
+
+# große / reproduzierbare Downloads (siehe docs/installation.md)
+pi-home/QLC+/timer/tts-venv/
+pi-home/QLC+/timer/voices/
+
+# Companion-Exporte enthalten Zugangsdaten – nur die bereinigte Datei ist erlaubt (scripts/export-companion.sh)
+*.companionconfig
+!companion/fest.companionconfig
+
+.DS_Store
+node_modules/

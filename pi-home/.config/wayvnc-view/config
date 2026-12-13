@@ -1,0 +1,4 @@
+# View-only VNC instance for the noVNC browser view (only reachable on localhost)
+address=127.0.0.1
+port=5901
+enable_auth=false
