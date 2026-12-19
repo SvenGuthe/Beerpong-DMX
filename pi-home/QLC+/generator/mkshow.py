@@ -29,13 +29,19 @@ SPIDERS = [6, 7]           # 6 = front end, 7 = back end
 SP_TILT1, SP_TILT2, SP_SPEED, SP_DIM, SP_STROBE = 0, 2, 4, 5, 6
 SP_RGBW = [(7, 8, 9, 10), (11, 12, 13, 14)]
 SP_AUTO, SP_SENS = 15, 16
-FOG = 8                    # Stairville AF-150 (1 channel: pump), DMX 179
+FOG = 8                    # Stairville AF-150 (1 channel: pump), DMX 269
+# Stairville SonicPulse LED Bar 10, 39-channel mode: master dimmer, strobe, function, colour presets, colour effects,
+# sound modes, speed, then 8 segments RGBW (segment 1 = tent wall). The master dimmer is held at full by the QLC+
+# channel modifier "Always Full", so scenes and RGB matrices only need to set the segment colours.
+BAR_CH = 39
+BAR_DIMMER = 0
+BAR_SEG0 = 7
 
 fixtures = []
 addr = 0
 for k, (left, right) in enumerate(STRUTS):
     for side in ("links", "rechts"):
-        fixtures.append(("Stairville", "LED Bar 240/8 RGB", "24-channel", f"Strebe {k + 1} {side}", addr, 24)); addr += 24
+        fixtures.append(("Stairville", "SonicPulse LED Bar 10", "39 Channel", f"Strebe {k + 1} {side}", addr, BAR_CH)); addr += BAR_CH
 for name in ("Spider vorne", "Spider hinten"):
     fixtures.append(("Fun-Generation", "MiniSpider FX", "17 Channel", name, addr, 17)); addr += 17
 fixtures.append(("Stairville", "AF-150", "1ch", "Nebelmaschine (Mitte)", addr, 1)); addr += 1
@@ -84,8 +90,17 @@ def matrix(fid, name, script, group, duration, colors=(), props=(), path=None, b
     s.append(" </Function>")
     functions.append("\n".join(s))
 
+def bar_segs(seg_rgb):
+    """Channel values of one bar: seg_rgb(segment) -> RGB; white LEDs = the common part of R, G and B."""
+    vals = []
+    for seg in range(8):
+        r, g, b = seg_rgb(seg)
+        vals += [(BAR_SEG0 + 4 * seg, r), (BAR_SEG0 + 4 * seg + 1, g), (BAR_SEG0 + 4 * seg + 2, b),
+                 (BAR_SEG0 + 4 * seg + 3, min(r, g, b))]
+    return vals
+
 def bar_rgb(rgb):
-    return [(seg * 3 + k, rgb[k]) for seg in range(8) for k in range(3)]
+    return bar_segs(lambda seg: rgb)
 
 def spider_rgbw(rgbw):
     v = [(SP_DIM, 255), (SP_STROBE, 0)]
@@ -217,7 +232,7 @@ def bars_values(fixtures, rgb):
 
 def bars_segments(fixtures, seg_rgb):
     """seg_rgb(segment) -> RGB; segment 0 = tent wall, 7 = ridge."""
-    return {fx: [(seg * 3 + k, seg_rgb(seg)[k]) for seg in range(8) for k in range(3)] for fx in fixtures}
+    return {fx: bar_segs(seg_rgb) for fx in fixtures}
 
 def blend(a, b, t):
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
@@ -344,7 +359,7 @@ def build_music_modes(pal_name, cols, ids, v=None):
         for fx, s in rnd.sample(segs, 12):
             on[(fx, s)] = (255, 255, 255) if rnd.random() < 0.15 else cols[rnd.randrange(2)]
         _scene(x + n, f"DnB Funkeln {n + 1}{tag}",
-              {fx: [(s * 3 + k, on.get((fx, s), (0, 0, 0))[k]) for s in range(8) for k in range(3)] for fx in BARS}, path)
+              {fx: bar_segs(lambda s, fx=fx: on.get((fx, s), (0, 0, 0))) for fx in BARS}, path)
     _step_chaser(x + 8, f"DnB Funkeln{tag}", [(x + n, 0, 500, 350) for n in range(8)], path, run_order="Random")
     # Diagonal: cross the tent diagonally (strut 1 left + strut 3 right, then the other diagonal),
     # the middle strut answers on the 4th beat; colour pair changes every bar
@@ -499,7 +514,7 @@ segs = [(fx, s) for fx in BARS for s in range(8)]
 for n in range(4):
     on = {seg: (WHITE if srnd.random() < 0.3 else GOLD) for seg in srnd.sample(segs, 16)}
     ev_scene(F_SIEG_SPARK + n, f"Sieg Funkeln {n + 1}",
-             {fx: [(s * 3 + k, on.get((fx, s), (0, 0, 0))[k]) for s in range(8) for k in range(3)] for fx in BARS}, [3])
+             {fx: bar_segs(lambda s, fx=fx: on.get((fx, s), (0, 0, 0))) for fx in BARS}, [3])
 ev_scene(F_SIEG_FINAL, "Sieg Gold", bars_values(BARS, GOLD), [0, 3])
 F_SIEG = 940
 steps = [(F_SIEG_GOLD, 0, 125, 0), (F_SIEG_WHITE, 0, 125, 0)] * 8           # 2 s flashes with fog
@@ -539,11 +554,10 @@ def walk_in(base, name, c1, c2, walk):
         out = []
         for i in range(n):
             density = rnd.choice((0.25, 0.45, 0.7))
-            bars = {fx: [] for fx in BARS}
+            bars = {}
             for fx in BARS:
-                for s in range(8):
-                    c = (rnd.choice((c1, c2, WHITE)) if rnd.random() < density else (0, 0, 0))
-                    bars[fx] += [(s * 3 + k, c[k]) for k in range(3)]
+                cols = [(rnd.choice((c1, c2, WHITE)) if rnd.random() < density else (0, 0, 0)) for s in range(8)]
+                bars[fx] = bar_segs(lambda s, cols=cols: cols[s])
             out.append(sc(f"{label} {i + 1}", bars, rnd.sample(range(4), rnd.randint(1, 3)), fog))
         return out
     beat = sc("Herzschlag", bars_values(BARS, scaled(c1, 0.5)), lenses_for(c1), fog=True)
@@ -616,7 +630,8 @@ def walk_fire(c1, c2):
             for k, pair in enumerate(STRUTS):
                 k_amp = 1.0 if k == front else (0.35 if k < front else 0.12)
                 for fx in pair:
-                    vals[fx] = [(s * 3 + i, int(r.choice(fire)[i] * k_amp * r.uniform(0.6, 1.0))) for s in range(8) for i in range(3)]
+                    cols = [tuple(int(r.choice(fire)[i] * k_amp * r.uniform(0.6, 1.0)) for i in range(3)) for s in range(8)]
+                    vals[fx] = bar_segs(lambda s, cols=cols: cols[s])
             steps.append(sc(f"Feuer {n + 1}", vals, [0]))
         return [(sid, 0, 250, 0) for sid in steps]                  # a quarter beat per flicker
     return walk
@@ -988,6 +1003,8 @@ for fid, (man, model, mode, name, a, ch) in enumerate(fixtures):
     w('   <Universe>0</Universe>')
     w(f'   <Address>{a}</Address>')
     w(f'   <Channels>{ch}</Channels>')
+    if fid in BARS:
+        w(f'   <Modifier Channel="{BAR_DIMMER}" Name="Always Full"/>')
     w('  </Fixture>')
 
 def group(gid, name, heads, size):
@@ -1017,7 +1034,7 @@ for f in functions:
 
 # Stage layout (millimetres, top view): X = tent length (12 m), Z = tent width (5 m), Y = height.
 # Stored positions are the top-left corner of the unrotated item, so subtract half the footprint.
-BAR_W, BAR_D, SP_W, SP_D = 1064, 65, 280, 160
+BAR_W, BAR_D, SP_W, SP_D = 1000, 70, 280, 160
 STRUT_X = [3000, 6000, 9000]
 w('  <Monitor DisplayMode="0" ShowLabels="1">')
 w('   <Grid Width="12" Height="4" Depth="5" Units="0" POV="1"/>')

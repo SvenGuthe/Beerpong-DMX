@@ -68,19 +68,21 @@
 <script>
 // Live view of the DMX output of QLC+ (universe 1).
 // Fixture patch (see QLC+/generator/mkshow.py):
-//   Bars (24 ch, 8 RGB segments, segment 1 = tent wall, 8 = ridge):
-//     strut k (0..2): left bar address 48k+1, right bar 48k+25
-//   MiniSpider front @145, back @162 (17 ch): tilt1 +0, tilt2 +2, dimmer +5, strobe +6,
+//   Bars: Stairville SonicPulse LED Bar 10, 39 ch: master dimmer +0, ..., 8 RGBW segments from +7
+//     (segment 1 = tent wall, 8 = ridge); strut k (0..2): left bar address 78k+1, right bar 78k+40
+//   MiniSpider front @235, back @252 (17 ch): tilt1 +0, tilt2 +2, dimmer +5, strobe +6,
 //     head 1 R,G,B,W +7..+10, head 2 R,G,B,W +11..+14
-//   Fog machine (Stairville AF-150, 1 ch pump) @179, on the floor in the middle of the tent
+//   Fog machine (Stairville AF-150, 1 ch pump) @269, on the floor in the middle of the tent
 const HOST = location.hostname || '192.168.2.208';
-const CHANNELS = 179;
-const FOG = { addr: 179, x: 0, z: 6 };
+const CHANNELS = 269;
+const FOG = { addr: 269, x: 0, z: 6 };
+const BAR_CH = 39, BAR_SEG0 = 7;
+const barAddr = (k, side) => 1 + BAR_CH * (2 * k + (side < 0 ? 0 : 1));   // strut k, side -1 left / +1 right
 const STRUT_Z = [3, 6, 9];
 const TENT = { halfW: 2.5, eave: 2.2, ridge: 3.3, len: 12 };
 const BAR_FROM = 0.22, BAR_TO = 0.6;            // bar position along the roof slope (0 = eave, 1 = ridge)
 // the front spider stands at the entrance end of the tent, right behind the viewer
-const SPIDERS = [{ addr: 145, z: -0.6, dir: 1 }, { addr: 162, z: 11.6, dir: -1 }];
+const SPIDERS = [{ addr: 235, z: -0.6, dir: 1 }, { addr: 252, z: 11.6, dir: -1 }];
 const LENS_RGB = [[255, 40, 40], [40, 255, 60], [60, 90, 255], [255, 255, 255]];
 
 const dmx = new Uint8Array(CHANNELS + 1);
@@ -245,16 +247,19 @@ function drawTent() {
     line([x, y, 0], [x, y, TENT.len]);
 }
 
-function barSegments(addr) {
-  const segs = [];
-  for (let s = 0; s < 8; s++) segs.push([dmx[addr + s * 3], dmx[addr + s * 3 + 1], dmx[addr + s * 3 + 2]]);
+function barSegments(addr) {                     // RGB per segment incl. the white LEDs, scaled by the master dimmer
+  const segs = [], dim = dmx[addr] / 255;
+  for (let s = 0; s < 8; s++) {
+    const a = addr + BAR_SEG0 + s * 4, w = dmx[a + 3];
+    segs.push([0, 1, 2].map(i => Math.min(255, dmx[a + i] + w) * dim));
+  }
   return segs;
 }
 
 function drawBars() {
   g.globalCompositeOperation = 'lighter';
   STRUT_Z.forEach((z, k) => {
-    [[-1, 48 * k + 1], [1, 48 * k + 25]].forEach(([side, addr]) => {
+    [[-1, barAddr(k, -1)], [1, barAddr(k, 1)]].forEach(([side, addr]) => {
       const segs = barSegments(addr);
       const avg = [0, 1, 2].map(i => segs.reduce((a, s) => a + s[i], 0) / 8);
       const lvl = Math.max(...avg) / 255;
@@ -327,7 +332,7 @@ const puffAlpha = p => 0.09 * Math.min(1, p.age * 2) * (1 - p.age / p.life);
 
 function ambientLight() {                        // average colour of all bars + spider beams
   const c = [0, 0, 0];
-  for (let k = 0; k < 6; k++) for (let s = 0; s < 8; s++) for (let i = 0; i < 3; i++) c[i] += dmx[1 + 24 * k + s * 3 + i];
+  for (let k = 0; k < 3; k++) for (const side of [-1, 1]) for (const seg of barSegments(barAddr(k, side))) for (let i = 0; i < 3; i++) c[i] += seg[i];
   for (const sp of SPIDERS) for (let h = 0; h < 2; h++) for (let l = 0; l < 4; l++) {
     const v = dmx[sp.addr + 7 + h * 4 + l] * dmx[sp.addr + 5] / 255;
     for (let i = 0; i < 3; i++) c[i] += v * LENS_RGB[l][i] / 255 * 3;
@@ -399,7 +404,7 @@ function poly(pts, fill) {
 }
 const clamp255 = c => c.map(v => Math.min(255, Math.max(0, v)));
 function barLight(k, side) {                       // average colour of one bar (0..255)
-  const segs = barSegments(48 * k + (side < 0 ? 1 : 25));
+  const segs = barSegments(barAddr(k, side));
   return [0, 1, 2].map(i => segs.reduce((a, s) => a + s[i], 0) / 8);
 }
 let amb = [0, 0, 0], energy = 0, energySlow = 0, kick = 0;

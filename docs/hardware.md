@@ -4,7 +4,7 @@
 
 | Anzahl | Gerät | Modus in QLC+ | Bemerkung |
 |---|---|---|---|
-| 6 | Stairville LED Bar 240/8 RGB DMX 30° | `24-channel` (8 RGB-Segmente) | je 2 pro Dachstrebe, unter der Plane |
+| 6 | Stairville SonicPulse LED Bar 10 | `39 Channel` (Master-Dimmer + 8 RGBW-Segmente) | je 2 pro Dachstrebe, unter der Plane |
 | 2 | Fun Generation MiniSpider FX 8x3W RGBW | `17 Channel` | vorne am Eingang (hinter dem Betrachter) und hinten am Zeltende |
 | 1 | Stairville AF-150 Nebelmaschine | `1ch` (Pumpe) | auf dem Boden in der Zeltmitte |
 | 1 | Raspberry Pi 4 Model B (4 GB) | – | Raspberry Pi OS Bookworm 64 bit, Desktop (labwc/Wayland) |
@@ -18,21 +18,31 @@ Alle Fixture-Definitionen sind in QLC+ 5.3.1 enthalten (keine eigenen `.qxf`-Dat
 
 | Fixture-ID | Name | Startadresse | Kanäle |
 |---|---|---|---|
-| 0 | Strebe 1 links | 1 | 24 |
-| 1 | Strebe 1 rechts | 25 | 24 |
-| 2 | Strebe 2 links | 49 | 24 |
-| 3 | Strebe 2 rechts | 73 | 24 |
-| 4 | Strebe 3 links | 97 | 24 |
-| 5 | Strebe 3 rechts | 121 | 24 |
-| 6 | Spider vorne | 145 | 17 |
-| 7 | Spider hinten | 162 | 17 |
-| 8 | Nebelmaschine (Mitte) | 179 | 1 |
+| 0 | Strebe 1 links | 1 | 39 |
+| 1 | Strebe 1 rechts | 40 | 39 |
+| 2 | Strebe 2 links | 79 | 39 |
+| 3 | Strebe 2 rechts | 118 | 39 |
+| 4 | Strebe 3 links | 157 | 39 |
+| 5 | Strebe 3 rechts | 196 | 39 |
+| 6 | Spider vorne | 235 | 17 |
+| 7 | Spider hinten | 252 | 17 |
+| 8 | Nebelmaschine (Mitte) | 269 | 1 |
 
-- LED-Bar: Segment 1 (Kanäle 1–3 = R, G, B) sitzt an der Zeltwand, Segment 8 (Kanäle 22–24) zum First.
+- SonicPulse LED Bar 10 (39 Kanäle): +0 Master-Dimmer, +1 Strobe, +2 Funktion, +3 Farbpresets, +4 Farbeffekte,
+  +5 Sound-Modi, +6 Geschwindigkeit, ab +7 je Segment R/G/B/W (Segment 1 an der Zeltwand, Segment 8 zum First).
+  Den Master-Dimmer hält der QLC+-Kanal-Modifier „Always Full“ dauerhaft auf 255; die Szenen setzen nur die
+  Segmentfarben (Weiß-LEDs = gemeinsamer Anteil von R, G, B).
 - MiniSpider (Offset ab Startadresse): Tilt Kopf 1 +0, Tilt Kopf 2 +2, Geschwindigkeit +4, Dimmer +5,
   Strobe +6, Kopf 1 R/G/B/W +7…+10, Kopf 2 R/G/B/W +11…+14, Automatik +15.
 
-Die Adressen müssen an den Geräten genauso eingestellt werden (Bars: Modus 24 Kanäle; Spider: 17 Kanäle).
+Die Adressen und Modi werden **an den Geräten** eingestellt (nicht über DMX):
+
+- **SonicPulse LED Bar 10:** im Menü den DMX-Modus `39` wählen und die Startadresse aus der Tabelle setzen
+  (nicht Slave, Auto oder Sound). Ein falscher Modus zeigt sich als fehlende oder falsche Segmente.
+- **MiniSpider:** DMX-Betrieb mit 17 Kanälen, Adressen 235 / 252.
+- **AF-150:** DMX-Adresse 269.
+
+Kontrolle: auf dem Tablet „Arbeitslicht“ – alle Bars leuchten auf ganzer Länge weiß, die Spider weiß.
 
 ## Zeltaufbau
 
