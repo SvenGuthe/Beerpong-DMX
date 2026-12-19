@@ -35,7 +35,7 @@ flowchart LR
   QLC -->|"Art-Net 127.0.0.1"| Stream["dmx-stream"]
   Stream --> Viz
   Timer --> Viz
-  QLC -->|"USB-DMX (Eurolite PRO MK2)"| Fixtures["6 LED-Bars, 2 MiniSpider, Nebel"]
+  QLC -->|"USB-DMX (Open TX)"| Fixtures["6 LED-Bars, 2 MiniSpider, Nebel"]
 ```
 
 | Komponente | Läuft als | Port | Aufgabe |

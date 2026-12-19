@@ -9,7 +9,7 @@
 | 1 | Stairville AF-150 Nebelmaschine | `1ch` (Pumpe) | auf dem Boden in der Zeltmitte |
 | 1 | Raspberry Pi 4 Model B (4 GB) | – | Raspberry Pi OS Bookworm 64 bit, Desktop (labwc/Wayland) |
 | 1 | Behringer UCA222 (USB-Soundkarte) | – | Line-In vom Mischpult, Line-Out für die Timer-Ansagen |
-| 1 | Eurolite USB-DMX512 PRO Cable Interface MK2 | am Pi per USB | in QLC+ als „Pro RX/TX“ erzwungen, siehe unten |
+| 1 | USB-DMX-Interface (FTDI FT232R) | am Pi per USB | läuft in QLC+ als „Open TX“, siehe unten |
 | 1 | Tablet | – | Companion-Emulator und Zelt-Licht Live im Browser |
 
 Alle Fixture-Definitionen sind in QLC+ 5.3.1 enthalten (keine eigenen `.qxf`-Dateien nötig).
@@ -68,24 +68,25 @@ QLC+ gibt Universum 1 auf **zwei Ausgänge** gleichzeitig aus (`InputOutputMap` 
 [`mkshow.py`](../pi-home/QLC+/generator/mkshow.py)):
 
 1. **Art-Net an 127.0.0.1** – für Zelt-Licht Live (`dmx-stream`)
-2. **DMX USB, Leitung 0** – Eurolite USB-DMX512 PRO Cable Interface MK2 → echte Lampen
+2. **DMX USB, Leitung 0** – USB-DMX-Interface → echte Lampen
 
-Das Interface meldet sich nur als generischer FTDI-Chip (`0403:6001`, „FT232R USB UART“, Seriennummer
-`BK020WRC`). QLC+ würde es deshalb als „Open TX“ ansteuern; das Eurolite PRO MK2 braucht aber das Enttec-Pro-
-Protokoll. Der Typ wird pro Seriennummer in den QLC+-Einstellungen erzwungen (`qlcftdi/typemap`, Datei
+Das Interface meldet sich als generischer FTDI-Chip (`0403:6001`, „FT232R USB UART“, Seriennummer
+`BK020WRC`) und funktioniert im Modus **„Open TX“** (getestet am 19.12.2026). Mit „Pro RX/TX“ kam an den Lampen
+kein gültiges DMX an: Das Display der Bars blinkt dann, und sie spielen ihr eigenes Programm. Der Typ ist pro
+Seriennummer in den QLC+-Einstellungen festgelegt (`qlcftdi/typemap`, Datei
 `~/.config/qlcplus/Q Light Controller Plus.conf`) – das ist dasselbe wie im QLC+-Dialog *Inputs/Outputs →
-DMX USB → Typ „Pro RX/TX“*. Per SSH geht das mit dem kleinen Qt-Programm [`tools/dmxusb-type.cpp`](../tools/dmxusb-type.cpp)
+DMX USB → Typ*. Per SSH geht das mit dem kleinen Qt-Programm [`tools/dmxusb-type.cpp`](../tools/dmxusb-type.cpp)
 (auf dem Pi als `~/bin/dmxusb-type`):
 
 ```bash
 systemctl --user stop qlcplus
-~/bin/dmxusb-type BK020WRC 0      # 0 = Pro RX/TX, 1 = Open TX
+~/bin/dmxusb-type BK020WRC 1      # 1 = Open TX (aktuell), 0 = Pro RX/TX
 systemctl --user start qlcplus
 ```
 
 Bauen: `g++ -std=c++17 -fPIC tools/dmxusb-type.cpp -o ~/bin/dmxusb-type $(pkg-config --cflags --libs Qt6Core)`.
-Ein anderes Interface (andere Seriennummer) muss genauso eingetragen werden. Reagieren die Lampen gar nicht oder
-flackern sie, testweise Typ 1 (Open TX) setzen.
+Ein anderes Interface (andere Seriennummer) muss genauso eingetragen werden. Blinkt das Display der Lampen
+(kein DMX-Signal), den jeweils anderen Typ testen.
 
 Noch mit echter Hardware zu prüfen: Tilt-Werte der Spider, Nebelmaschine.
 

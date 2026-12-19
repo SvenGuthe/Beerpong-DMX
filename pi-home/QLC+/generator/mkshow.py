@@ -987,9 +987,9 @@ w('    <Input Plugin="OSC" Name="127.0.0.1" UID="127.0.0.1" Line="0"/>')
 w('    <Output Plugin="ArtNet" Name="127.0.0.1" UID="127.0.0.1" Line="0">')
 w('     <PluginParameters outputIP="127.0.0.1" transmitMode="Full"/>')
 w('    </Output>')
-# second output: the real fixtures through the Eurolite USB-DMX512 PRO MK2 (FTDI FT232R, the only DMX USB line).
-# Its generic USB name makes QLC+ default to "Open TX"; the Pro protocol is forced per serial number in the QLC+
-# settings (qlcftdi/typemap, see docs/hardware.md).
+# second output: the real fixtures through the USB-DMX interface (FTDI FT232R, the only DMX USB line). It works in
+# the "Open TX" mode (tested 2026-12-19: with "Pro RX/TX" the fixtures received no DMX); the type is pinned per serial
+# number in the QLC+ settings (qlcftdi/typemap, see docs/hardware.md).
 w('    <Output Plugin="DMX USB" Line="0"/>')
 w('   </Universe>')
 w('  </InputOutputMap>')

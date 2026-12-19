@@ -96,7 +96,7 @@ Desktop-Autostart-Einträge (`~/.config/autostart`) für QLC+ anlegen, sonst lä
 
 ## 6. DMX-Interface
 
-Eurolite USB-DMX512 PRO MK2 einstecken und den Interface-Typ „Pro RX/TX“ setzen (siehe
+USB-DMX-Interface einstecken und den Interface-Typ „Open TX“ setzen (siehe
 [hardware.md](hardware.md#dmx-interface-in-qlc)). Die udev-Regel von QLC+ (`z65-dmxusb.rules`) gibt dem Benutzer
 Zugriff auf das Gerät.
 
