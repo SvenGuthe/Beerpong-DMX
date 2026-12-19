@@ -35,12 +35,12 @@ flowchart LR
   QLC -->|"Art-Net 127.0.0.1"| Stream["dmx-stream"]
   Stream --> Viz
   Timer --> Viz
-  QLC -->|"USB-DMX (geplant)"| Fixtures["6 LED-Bars, 2 MiniSpider, Nebel"]
+  QLC -->|"USB-DMX (Eurolite PRO MK2)"| Fixtures["6 LED-Bars, 2 MiniSpider, Nebel"]
 ```
 
 | Komponente | Läuft als | Port | Aufgabe |
 |---|---|---|---|
-| QLC+ 5.3.1 | systemd `--user` `qlcplus` (wartet auf den Desktop, startet nach Absturz neu) | 9999 (Web/WebSocket) | Fixtures, Szenen, Chaser, Virtual Console; gibt das Universum per Art-Net an 127.0.0.1 aus |
+| QLC+ 5.3.1 | systemd `--user` `qlcplus` (wartet auf den Desktop, startet nach Absturz neu) | 9999 (Web/WebSocket) | Fixtures, Szenen, Chaser, Virtual Console; gibt das Universum per USB-DMX an die Lampen und per Art-Net an 127.0.0.1 aus |
 | Companion 5.1.4 | systemd (CompanionPi) | 8000 | Tablet-Bedienung, Spotify-Modul |
 | `bass-pump` | systemd `--user` | – | Audioanalyse des Line-Ins: Kick-Pumpen, Auto-Mix, Musikpause, Events, Nebel-Watchdog |
 | `dmx-stream` | systemd `--user` | 8081 | Art-Net → WebSocket für Zelt-Licht Live, plus Log-Anzeige |
@@ -71,6 +71,7 @@ pi-system/etc/systemd/system/      Systemdienste (noVNC, Zelt-Licht Live)
 companion/fest.companionconfig     Companion-Konfiguration OHNE Zugangsdaten
 scripts/                 deploy.sh, pull-from-pi.sh, export-companion.sh, sanitize-companion.py
 tools/record-demo.js     Playwright-Skript für das Demo-Video
+tools/dmxusb-type.cpp    setzt den DMX-USB-Interface-Typ in den QLC+-Einstellungen
 docs/                    Dokumentation und Bilder
 ```
 

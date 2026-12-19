@@ -94,7 +94,13 @@ systemctl --user daemon-reload && systemctl --user enable --now qlcplus wayvnc-v
 Danach neu starten – QLC+ startet nach dem Desktop-Login, alle Dienste laufen automatisch. Keine zusätzlichen
 Desktop-Autostart-Einträge (`~/.config/autostart`) für QLC+ anlegen, sonst läuft es doppelt.
 
-## 6. Audio
+## 6. DMX-Interface
+
+Eurolite USB-DMX512 PRO MK2 einstecken und den Interface-Typ „Pro RX/TX“ setzen (siehe
+[hardware.md](hardware.md#dmx-interface-in-qlc)). Die udev-Regel von QLC+ (`z65-dmxusb.rules`) gibt dem Benutzer
+Zugriff auf das Gerät.
+
+## 7. Audio
 
 Die UCA222 einstecken; PipeWire nimmt sie automatisch als Standardgerät. Ausgang auf Line-Pegel stellen:
 
@@ -102,7 +108,7 @@ Die UCA222 einstecken; PipeWire nimmt sie automatisch als Standardgerät. Ausgan
 pactl set-sink-volume alsa_output.usb-Burr-Brown_from_TI_USB_Audio_CODEC-00.analog-stereo-output 100%
 ```
 
-## 7. Nur zum Neu-Erzeugen der Timer-Ansagen
+## 8. Nur zum Neu-Erzeugen der Timer-Ansagen
 
 Die fertigen Clips liegen im Repo (`pi-home/QLC+/timer/audio/`). Zum Neu-Erzeugen (z. B. neue Aufnahme)
 werden Piper und die deutsche Stimme gebraucht (ca. 190 MB, nicht im Repo):

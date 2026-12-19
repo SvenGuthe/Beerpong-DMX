@@ -23,6 +23,7 @@ tail -30 ~/QLC+/bass-pump.log          # auch in Zelt-Live mit Taste L
 | Spotify-Tasten mit Warndreieck | Spotify nicht angemeldet oder kein Gerät aktiv: Musik starten und „Song-Info“ drücken; ggf. Anmeldung neu machen ([entwicklung.md](entwicklung.md#spotify-verbinden)). |
 | Lauter/Leiser ohne Wirkung | Das Spotify-Gerät erlaubt keine Lautstärke-Fernsteuerung (Handy-Apps) – Laptop/Desktop-App nutzen. |
 | Pi-Desktop im Browser (noVNC) schwarz / keine Verbindung | `systemctl --user restart wayvnc-view`. |
+| Lampen reagieren nicht, Zelt-Licht Live aber schon | USB-Interface eingesteckt (`lsusb` zeigt `0403:6001`)? QLC+ nach dem Einstecken neu starten (`systemctl --user restart qlcplus`). Adresse und Kanalmodus am Gerät prüfen ([hardware.md](hardware.md#dmx-adressen-universum-1)), Abschlusswiderstand am Kettenende. Flackern oder gar keine Reaktion: Interface-Typ prüfen ([hardware.md](hardware.md#dmx-interface-in-qlc)). |
 | Uhrzeiten im Log falsch | Der Pi hat keine Echtzeituhr; bis zur Zeitsynchronisation nach dem Start und generell in UTC. |
 | QLC+-Oberfläche startet nicht / Grafikfehler | `QLC_3D=0` in `~/bin/qlcplus-start.sh` setzen (startet ohne 3D-Ansicht). |
 

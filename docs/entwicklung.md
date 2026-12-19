@@ -75,7 +75,7 @@ Neue Aufnahme einbauen:
 
 1. MP3 mit einzelnen Sätzen und je ca. 0,5 s Pause aufnehmen, als `pi-home/QLC+/timer/sounds.mp3` ablegen.
 2. Start-/Endzeiten der Sätze bestimmen (z. B. in Audacity) und in `RECORDED` eintragen.
-3. Ausrollen und auf dem Pi erzeugen (Piper-venv siehe [installation.md](installation.md#7-nur-zum-neu-erzeugen-der-timer-ansagen)):
+3. Ausrollen und auf dem Pi erzeugen (Piper-venv siehe [installation.md](installation.md#8-nur-zum-neu-erzeugen-der-timer-ansagen)):
    ```bash
    scripts/deploy.sh
    ssh -i ~/.ssh/id_ed25519_qlcpi svenguthe@192.168.2.208 '~/QLC+/timer/tts-venv/bin/python ~/QLC+/generator/mktimer-audio.py'
