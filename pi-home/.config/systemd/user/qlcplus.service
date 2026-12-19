@@ -1,0 +1,18 @@
+[Unit]
+Description=QLC+ 5 with the Fest workspace and web interface (:9999) in the Wayland desktop session
+After=pipewire.service
+
+[Service]
+# wait for the desktop (labwc autologin) before starting the GUI application
+ExecStartPre=/bin/sh -c 'until [ -S "$XDG_RUNTIME_DIR/wayland-0" ]; do sleep 1; done; sleep 3'
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStart=%h/bin/qlcplus-start.sh
+# QLC+ prints a debug line for every DMX blend and web socket message
+StandardOutput=null
+StandardError=null
+TimeoutStartSec=infinity
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

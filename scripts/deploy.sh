@@ -26,8 +26,6 @@ rsync "${opts[@]}" -e "${SSH[*]}" pi-home/ "$PI":
 
 "${SSH[@]}" "$PI" 'systemctl --user daemon-reload && systemctl --user restart bass-pump dmx-stream game-timer && systemctl --user --no-pager is-active bass-pump dmx-stream game-timer'
 if [ "$QLC" = 1 ]; then
-  "${SSH[@]}" "$PI" 'pid=$(pgrep -x qlcplus5 || true); [ -n "$pid" ] && kill $pid && sleep 3
-    export WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus
-    setsid -f ~/bin/qlcplus-start.sh >/dev/null 2>&1; echo "QLC+ startet neu (ca. 20 s)"'
+  "${SSH[@]}" "$PI" 'systemctl --user restart qlcplus && echo "QLC+ startet neu (ca. 20 s)"'
 fi
 echo "Systemdienste in pi-system/ werden nicht automatisch kopiert (siehe docs/installation.md)."

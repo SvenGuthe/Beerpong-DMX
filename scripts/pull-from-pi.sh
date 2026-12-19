@@ -13,8 +13,8 @@ R=(rsync -rltiO -e "$E")
 "${R[@]}" "$PI":'QLC+/timer/sounds.mp3' "$PI":'QLC+/timer/audio' pi-home/QLC+/timer/
 "${R[@]}" "$PI":'bin/qlcplus-start.sh' "$PI":'bin/wayvnc-view.sh' pi-home/bin/
 "${R[@]}" "$PI":'.config/systemd/user/bass-pump.service' "$PI":'.config/systemd/user/dmx-stream.service' \
-  "$PI":'.config/systemd/user/game-timer.service' pi-home/.config/systemd/user/
-"${R[@]}" "$PI":'.config/autostart/qlcplus.desktop' "$PI":'.config/autostart/wayvnc-view.desktop' pi-home/.config/autostart/
+  "$PI":'.config/systemd/user/game-timer.service' "$PI":'.config/systemd/user/qlcplus.service' \
+  "$PI":'.config/systemd/user/wayvnc-view.service' pi-home/.config/systemd/user/
 "${R[@]}" "$PI":'.config/wayvnc-view/config' pi-home/.config/wayvnc-view/
 "${R[@]}" "$PI":/etc/systemd/system/novnc.service "$PI":/etc/systemd/system/zelt-visualizer.service pi-system/etc/systemd/system/
 git status --short

@@ -1,8 +1,7 @@
 # Installation auf einem neuen Raspberry Pi
 
 So ist der aktuelle Pi (`192.168.2.208`, Benutzer `svenguthe`) aufgebaut. Pfade mit `/home/svenguthe` stehen in
-`pi-system/etc/systemd/system/zelt-visualizer.service` und in den Autostart-Dateien – bei einem anderen
-Benutzernamen dort anpassen.
+`pi-system/etc/systemd/system/zelt-visualizer.service` – bei einem anderen Benutzernamen dort anpassen.
 
 ## 1. Betriebssystem
 
@@ -37,8 +36,8 @@ sudo apt install -y 'qml6-module-qtquick*' 'qml6-module-qt3d-*' qml6-module-qtmu
   qml6-module-qt-labs-platform
 ```
 
-Der Bau dauert auf einem Pi 4 lange (über eine Stunde). Gestartet wird QLC+ über
-`~/bin/qlcplus-start.sh` (Autostart): Web-Oberfläche auf Port 9999, Mesa-Override für OpenGL 3.3, öffnet
+Der Bau dauert auf einem Pi 4 lange (über eine Stunde). Gestartet wird QLC+ vom User-Dienst `qlcplus` über
+`~/bin/qlcplus-start.sh` (der Dienst wartet auf den Desktop und startet QLC+ nach einem Absturz neu): Web-Oberfläche auf Port 9999, Mesa-Override für OpenGL 3.3, öffnet
 `~/QLC+/Fest.qxw`. Bei Grafikproblemen `QLC_3D=0` setzen (startet mit `--no3d`).
 
 ## 3. Bitfocus Companion 5
@@ -69,8 +68,8 @@ sudo mkdir -p /opt/novnc && curl -L https://github.com/novnc/noVNC/archive/refs/
   | sudo tar xz --strip-components=1 -C /opt/novnc
 ```
 
-Die zweite, schreibgeschützte wayvnc-Instanz (127.0.0.1:5901) startet per Autostart
-(`~/.config/autostart/wayvnc-view.desktop`), `novnc.service` stellt sie auf Port 6080 bereit.
+Die zweite, schreibgeschützte wayvnc-Instanz (127.0.0.1:5901) startet der User-Dienst `wayvnc-view`,
+`novnc.service` stellt sie auf Port 6080 bereit.
 
 ## 5. Repository ausrollen
 
@@ -89,10 +88,11 @@ ssh -i ~/.ssh/id_ed25519_qlcpi svenguthe@192.168.2.208
 # auf dem Pi:
 sudo mv /tmp/novnc.service /tmp/zelt-visualizer.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now zelt-visualizer novnc
-systemctl --user daemon-reload && systemctl --user enable --now bass-pump dmx-stream game-timer
+systemctl --user daemon-reload && systemctl --user enable --now qlcplus wayvnc-view bass-pump dmx-stream game-timer
 ```
 
-Danach neu starten – QLC+ startet mit dem Desktop, alle Dienste laufen automatisch.
+Danach neu starten – QLC+ startet nach dem Desktop-Login, alle Dienste laufen automatisch. Keine zusätzlichen
+Desktop-Autostart-Einträge (`~/.config/autostart`) für QLC+ anlegen, sonst läuft es doppelt.
 
 ## 6. Audio
 
@@ -118,7 +118,7 @@ done
 ## Kontrolle
 
 ```bash
-systemctl --user is-active bass-pump dmx-stream game-timer
+systemctl --user is-active qlcplus wayvnc-view bass-pump dmx-stream game-timer
 systemctl is-active companion zelt-visualizer novnc
 pgrep -a qlcplus5
 tail -f ~/QLC+/bass-pump.log

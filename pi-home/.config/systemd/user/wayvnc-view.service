@@ -1,0 +1,13 @@
+[Unit]
+Description=View-only wayvnc (127.0.0.1:5901) for the noVNC browser view of the Pi desktop
+
+[Service]
+ExecStartPre=/bin/sh -c 'until [ -S "$XDG_RUNTIME_DIR/wayland-0" ]; do sleep 1; done'
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStart=%h/bin/wayvnc-view.sh
+TimeoutStartSec=infinity
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

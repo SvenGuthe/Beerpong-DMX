@@ -14,7 +14,7 @@ else
 fi
 [ -f "$WORKSPACE" ] && ARGS+=(--open "$WORKSPACE")
 
-sleep 5
+sleep 2
 # The input gain of the Behringer UCA222 line-in is set automatically by the bass-pump service.
 
 exec qlcplus5 "${ARGS[@]}"

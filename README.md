@@ -40,13 +40,13 @@ flowchart LR
 
 | Komponente | Läuft als | Port | Aufgabe |
 |---|---|---|---|
-| QLC+ 5.3.1 | Desktop-Autostart (`~/bin/qlcplus-start.sh`) | 9999 (Web/WebSocket) | Fixtures, Szenen, Chaser, Virtual Console; gibt das Universum per Art-Net an 127.0.0.1 aus |
+| QLC+ 5.3.1 | systemd `--user` `qlcplus` (wartet auf den Desktop, startet nach Absturz neu) | 9999 (Web/WebSocket) | Fixtures, Szenen, Chaser, Virtual Console; gibt das Universum per Art-Net an 127.0.0.1 aus |
 | Companion 5.1.4 | systemd (CompanionPi) | 8000 | Tablet-Bedienung, Spotify-Modul |
 | `bass-pump` | systemd `--user` | – | Audioanalyse des Line-Ins: Kick-Pumpen, Auto-Mix, Musikpause, Events, Nebel-Watchdog |
 | `dmx-stream` | systemd `--user` | 8081 | Art-Net → WebSocket für Zelt-Licht Live, plus Log-Anzeige |
 | `game-timer` | systemd `--user` | 8082 | Spiel-Timer, Sprachansagen, Timer-Lichtanimationen, Companion-Variablen |
 | `zelt-visualizer` | systemd | 8080 | statische Webseite Zelt-Licht Live |
-| noVNC + wayvnc | systemd + Autostart | 6080 (5900/5901) | Pi-Desktop im Browser (5901 = nur ansehen) |
+| noVNC + wayvnc | systemd (`novnc`, `--user wayvnc-view`) | 6080 (5900/5901) | Pi-Desktop im Browser (5901 = nur ansehen) |
 
 ## Ordnerstruktur
 
@@ -66,7 +66,7 @@ pi-home/                 1:1 das Home-Verzeichnis des Pi-Benutzers (wird mit scr
     visualizer/index.html          Zelt-Licht Live
     timer/sounds.mp3, timer/audio/ eigene Sprachaufnahmen und daraus erzeugte Clips
   bin/                   Startskripte (QLC+, wayvnc nur ansehen)
-  .config/               systemd-User-Dienste, Autostart, wayvnc-Konfiguration
+  .config/               systemd-User-Dienste (inkl. QLC+), wayvnc-Konfiguration
 pi-system/etc/systemd/system/      Systemdienste (noVNC, Zelt-Licht Live)
 companion/fest.companionconfig     Companion-Konfiguration OHNE Zugangsdaten
 scripts/                 deploy.sh, pull-from-pi.sh, export-companion.sh, sanitize-companion.py
